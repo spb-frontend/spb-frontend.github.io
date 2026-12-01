@@ -46,3 +46,7 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./dist
           publish_branch: gh-pages
+          # Scheduled runs are attributed to whoever last edited the cron,
+          # so sign them as the GitHub Actions bot instead
+          user_name: ${{ github.event_name == 'schedule' && 'github-actions[bot]' || github.actor }}
+          user_email: ${{ github.event_name == 'schedule' && '41898282+github-actions[bot]@users.noreply.github.com' || format('{0}@users.noreply.github.com', github.actor) }}
